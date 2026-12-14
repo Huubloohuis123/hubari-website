@@ -48,8 +48,13 @@ function Kennismaking() {
 
             <div>
               {BOEK_URL ? (
-                <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-product">
-                  <iframe src={BOEK_URL} title="Kies een moment voor de kennismaking" className="block h-[720px] w-full border-0" loading="lazy" />
+                <div>
+                  <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-product">
+                    <iframe src={BOEK_URL} title="Kies een moment voor de kennismaking" className="block h-[760px] w-full border-0" loading="lazy" />
+                  </div>
+                  <p className="mt-4 text-[13px] text-muted-foreground">
+                    Lukt het niet of past geen moment? Bel <a href="tel:+31623647871" className="text-foreground hover:text-primary">+31 6 23 64 78 71</a> of mail <a href={MAILTO} className="text-foreground hover:text-primary">h.loohuis@hubari.nl</a>.
+                  </p>
                 </div>
               ) : (
                 <div className="rounded-2xl border border-border bg-muted p-8 md:p-10">
