@@ -33,7 +33,7 @@ import { KoppelWeb } from "@/components/KoppelWeb";
 import { TeamScene } from "@/components/TeamScene";
 import { cn } from "@/lib/utils";
 
-import { KENNISMAKING } from "@/config";
+import { MAILTO } from "@/config";
 
 export default function App() {
   return (
@@ -72,7 +72,7 @@ function Hero() {
             Hubari koppelt de software die u al heeft en laat AI-medewerkers het papierwerk voorbereiden: offertes, verslagen en opvolging. Dat gebeurt vanzelf: u kijkt het alleen na en drukt op versturen.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={KENNISMAKING}>Plan een kennismaking</ButtonLink>
+            <ButtonLink href="#contact">Plan een kennismaking</ButtonLink>
             <ButtonLink href="#live" variant="secondary">Zie het werken</ButtonLink>
           </div>
           <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur (ir.) · Oldenzaal</p>
@@ -125,7 +125,7 @@ function Live() {
           <H2>Er komt iets binnen. Hubari zet het klaar.</H2>
         </div>
         <p className="max-w-[440px] text-lg leading-[1.6] text-muted-foreground">
-          Een aanvraag in de mail, een opname van de bouwplaats, een offerte zonder reactie: Hubari begint vanzelf, zoekt alles op in uw eigen software en legt alleen de keuzes aan u voor.
+          Een aanvraag in de mail, een gesprek dat u onderweg opnam, een offerte zonder reactie: Hubari begint vanzelf, zoekt alles op in uw eigen software en legt alleen de keuzes aan u voor.
         </p>
       </Reveal>
       <Reveal>
@@ -244,7 +244,7 @@ function Plaud() {
         </Reveal>
         <Reveal>
           <p className="max-w-[520px] text-lg leading-[1.6] text-muted-foreground">
-            Neem het gesprek op de bouwplaats op met uw telefoon of een klein opnameapparaat. Zodra u de opname stopt, maakt Hubari er vanzelf een verslag, taken en een conceptmail van, en zet die klaar in de software die u al heeft. Niets overtypen: als u achter uw bureau zit, hoeft u alleen nog goed te keuren.
+            Neem het gesprek op waar u ook bent: in de auto, op de bouwplaats of achter uw bureau, met uw telefoon of een klein opnameapparaat. Zodra u de opname stopt, maakt Hubari er vanzelf een verslag, taken en een conceptmail van, en zet die klaar in de software die u al heeft. Niets overtypen: als u achter uw bureau zit, hoeft u alleen nog goed te keuren.
           </p>
         </Reveal>
       </div>
@@ -546,7 +546,7 @@ function Contact() {
             <li><a href="mailto:h.loohuis@hubari.nl" className="flex items-center gap-3 text-lg hover:text-primary"><Mail {...icon} className="text-muted-foreground" /> h.loohuis@hubari.nl</a></li>
             <li className="flex items-center gap-3 text-lg"><MapPin {...icon} className="text-muted-foreground" /> Oldenzaal</li>
           </ul>
-          <ButtonLink href={KENNISMAKING} className="mt-8 w-full">Kies zelf een moment</ButtonLink>
+          <ButtonLink href={MAILTO} className="mt-8 w-full">Plan een kennismaking</ButtonLink>
         </Reveal>
       </Container>
     </section>

@@ -22,7 +22,7 @@ export function Header({ base = "" }: { base?: string }) {
             <a key={h} href={base + h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
           ))}
         </nav>
-        <ButtonLink href="/kennismaking/" className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
+        <ButtonLink href={base + "#contact"} className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
           <span className="sm:hidden">Kennismaking</span>
           <span className="hidden sm:inline">Plan een kennismaking</span>
         </ButtonLink>
@@ -47,7 +47,7 @@ export function Footer({ base = "" }: { base?: string }) {
             <a href="tel:+31623647871" className="text-muted-foreground hover:text-foreground">+31 6 23 64 78 71</a>
             <a href={base + "#veiligheid"} className="text-muted-foreground hover:text-foreground">Veiligheid</a>
             <a href="mailto:h.loohuis@hubari.nl" className="text-muted-foreground hover:text-foreground">h.loohuis@hubari.nl</a>
-            <a href="/kennismaking/" className="text-muted-foreground hover:text-foreground">Kennismaking plannen</a>
+            <a href={base + "#contact"} className="text-muted-foreground hover:text-foreground">Contact</a>
             <span className="text-muted-foreground">Oldenzaal</span>
           </div>
         </div>
