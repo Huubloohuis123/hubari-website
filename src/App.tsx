@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  CalendarCheck,
   GraduationCap,
   Handshake,
   ShieldCheck,
+  RefreshCw,
   UserRound,
   Calculator,
   Check,
@@ -505,7 +505,7 @@ function Start() {
             </div>
             <h3 className="mt-6 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em]">Uw vaste AI-partner</h3>
             <p className="mt-4 max-w-[480px] text-lg leading-[1.6] text-muted-foreground">
-              Wij blijven. U heeft één vast aanspreekpunt dat regelmatig langskomt, uw team leert werken met Hubari en AI, en samen met u kiest welke klus de volgende is.
+              Wij blijven. U heeft één vast aanspreekpunt, uw team leert werken met Hubari en AI, en u gaat mee met de nieuwste AI die bij uw werk past. De volgende klus kiezen we samen.
             </p>
           </div>
           <ul className="grid content-center gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -527,7 +527,7 @@ function Start() {
 
 const partner = [
   [UserRound, "Eén vast aanspreekpunt", "Geen helpdesk, maar iemand die uw bedrijf kent."],
-  [CalendarCheck, "Regelmatig langs", "We kijken samen wat werkt en wat beter kan."],
+  [RefreshCw, "Altijd de nieuwste AI", "AI verandert snel. Komt er iets beters bij dat bij uw werk past, dan zetten wij het voor u in."],
   [GraduationCap, "Uw team leert mee", "Uitleg op de werkvloer, in gewone taal."],
   [ShieldCheck, "Veilig AI-gebruik", "Gebruiken collega's ChatGPT? We spreken af wat veilig kan."],
 ] as const;
