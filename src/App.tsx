@@ -284,7 +284,12 @@ function Employees() {
       <Reveal className="mt-16">
         <BrowserFrame src={medewerkersImg} alt="Scherm met de AI-medewerkers in de Hubari-app" maxHeight={[480, 280]} />
       </Reveal>
-      <p className="mt-2 text-sm text-muted-foreground">Mist u een medewerker? Beschrijf de klus, dan zetten wij hem voor u klaar.</p>
+      <Reveal className="mt-10 flex flex-col gap-4 rounded-xl border border-border bg-background p-7 md:flex-row md:items-center md:justify-between md:gap-12">
+        <p className="shrink-0 text-[19px] font-semibold tracking-[-0.01em]">Uw eigen omgeving, stap voor stap</p>
+        <p className="max-w-[620px] text-[16px] leading-[1.6] text-muted-foreground">
+          Heeft u een idee? Vertel het ons. We kijken gericht wat er mogelijk is en bouwen het erbij. Zo groeit Hubari uit tot uw eigen omgeving, ingericht op hoe uw bedrijf werkt. Kan iets nog niet, dan zeggen we dat eerlijk.
+        </p>
+      </Reveal>
     </Section>
   );
 }
