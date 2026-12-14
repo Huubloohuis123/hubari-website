@@ -130,28 +130,42 @@ function Live() {
   );
 }
 
+const problems = [
+  ["Een offerte maken uit een rapport, bestek of tekening kost uren.", "Hubari leest het document en zet de offerte klaar, met bij elke regel de bron."],
+  ["Wat in de offerte staat, tikken we na de opdracht nog een keer over in de boekhouding.", "Hubari zet de offerte door naar uw boekhouding. Eén keer invoeren is genoeg."],
+  ["Urenbriefjes en werkbonnen worden met de hand overgetypt in Excel.", "Hubari leest briefjes, foto's en werkbonnen en zet de uren klaar voor de nacalculatie."],
+  ["Na een bouwvergadering zit ik nog een half uur te tikken.", "Hubari maakt van de opname een verslag, taken en een conceptmail."],
+  ["Inkooporders en bevestigingen komen als pdf in de mail. Iemand zet ze er met de hand bij.", "Hubari leest de pdf, koppelt hem aan de juiste order en meldt wat afwijkt."],
+  ["Offertes die we versturen, worden niet nagebeld.", "Hubari houdt bij wie nog niet reageerde en zet de nabelmail klaar."],
+] as const;
+
 function Problem() {
-  const quotes = [
-    "Een offerte maken uit een rapport of bestek kost uren.",
-    "Hetzelfde gegeven tik ik over in drie programma's.",
-    "Na een bouwvergadering zit ik nog een half uur te tikken.",
-  ];
   return (
     <Section alt>
       <Reveal>
+        <Eyebrow>Herkent u dit?</Eyebrow>
         <H2>Het ERP staat er. Alles eromheen niet.</H2>
         <Lead>
           In de meeste technische bedrijven zit het werk niet ín de software, maar ertussen. Een aanvraag komt binnen per mail, iemand zoekt de gegevens op in drie programma's, tikt alles over in een offerte en vergeet daarna op te volgen. Softwareleveranciers bouwen AI in hun eigen pakket. Hubari doet het werk tussen de pakketten.
         </Lead>
       </Reveal>
-      <div className="mt-16 grid gap-6 md:grid-cols-3">
-        {quotes.map((q) => (
-          <Reveal key={q} className="rounded-xl border border-border bg-background p-8">
-            <span aria-hidden className="block text-[48px] font-semibold leading-none text-primary">“</span>
-            <p className="mt-2 text-lg leading-[1.6]">{q}</p>
+      <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {problems.map(([q, a]) => (
+          <Reveal key={q} className="flex h-full flex-col justify-between rounded-xl border border-border bg-background p-7">
+            <div>
+              <span aria-hidden className="block text-[40px] font-semibold leading-none text-primary">“</span>
+              <p className="mt-1 text-[17px] font-semibold leading-[1.5]">{q}</p>
+            </div>
+            <p className="mt-6 border-t border-dashed border-border pt-4 text-[15px] leading-[1.55] text-muted-foreground">
+              <span className="font-semibold text-primary">Hubari</span> {a.replace(/^Hubari /, "")}
+            </p>
           </Reveal>
         ))}
       </div>
+      <Reveal className="mt-12 flex flex-col gap-4 rounded-xl border border-border bg-background p-7 md:flex-row md:items-center md:justify-between">
+        <p className="text-[19px] font-semibold tracking-[-0.01em]">Te klein voor een nieuw ERP, te druk voor nog meer typwerk?</p>
+        <p className="max-w-[460px] text-[16px] leading-[1.55] text-muted-foreground">Hubari vervangt geen software. Het koppelt wat er al is en neemt het overtypen over.</p>
+      </Reveal>
     </Section>
   );
 }
@@ -225,7 +239,7 @@ function Plaud() {
         </Reveal>
         <Reveal>
           <p className="max-w-[520px] text-lg leading-[1.6] text-muted-foreground">
-            Neem het gesprek op de bouwplaats op met uw telefoon of een klein opnameapparaat. Hubari maakt er een verslag, taken en een conceptmail van, en zet ze klaar in de software die u al heeft.
+            Neem het gesprek op de bouwplaats op met uw telefoon of een klein opnameapparaat. Zodra u de opname stopt, maakt Hubari er vanzelf een verslag, taken en een conceptmail van, en zet die klaar in de software die u al heeft. Niets overtypen: als u achter uw bureau zit, hoeft u alleen nog goed te keuren.
           </p>
         </Reveal>
       </div>

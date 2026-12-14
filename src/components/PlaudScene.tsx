@@ -55,7 +55,7 @@ export function PlaudScene() {
               <div className="mt-4 flex items-center justify-between">
                 <span className={cn("flex items-center gap-1.5 text-[12px] font-semibold", recording ? "text-primary" : "text-ok")}>
                   {recording ? <span className="size-2 animate-pulse rounded-full bg-primary" /> : <Check size={14} strokeWidth={2} />}
-                  {recording ? "Opname loopt" : "Opgeslagen"}
+                  {recording ? "Opname loopt" : allDone ? "Alles klaargezet" : "Hubari zet klaar…"}
                 </span>
                 <span className="font-semibold tabular-nums text-[13px]">{clock}</span>
               </div>
@@ -118,9 +118,14 @@ export function PlaudScene() {
           ))}
         </div>
       </div>
-      <p className={cn("mt-6 text-center text-[13px] text-muted-foreground transition-opacity duration-500", allDone ? "opacity-100" : "opacity-0")}>
-        Alles staat klaar als concept. U kijkt het na voordat er iets verstuurd wordt.
-      </p>
+      <div className={cn("mt-8 flex flex-col items-center gap-2 transition-all duration-500", allDone ? "opacity-100" : "translate-y-1 opacity-0")}>
+        <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background px-4 py-2 text-[15px] font-semibold shadow-float">
+          <Check size={16} strokeWidth={2} className="text-ok" />
+          Klaar voordat u achter uw bureau zit
+          <span className="rounded-full bg-accent px-2 py-0.5 text-[12px] text-primary">wacht op uw akkoord</span>
+        </span>
+        <span className="text-[13px] text-muted-foreground">Er is niets verstuurd. U kijkt het na en drukt op goedkeuren.</span>
+      </div>
     </div>
   );
 }
