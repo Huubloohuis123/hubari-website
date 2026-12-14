@@ -69,7 +69,7 @@ function Hero() {
             De digitale <span className="highlight">binnendienst</span> voor technische bedrijven
           </h1>
           <p className="mt-6 max-w-[600px] text-lg leading-[1.6] text-muted-foreground">
-            Hubari koppelt de software die u al heeft en laat AI-medewerkers het papierwerk voorbereiden: offertes, verslagen en opvolging. U kijkt het na en drukt op versturen.
+            Hubari koppelt de software die u al heeft en laat AI-medewerkers het papierwerk voorbereiden: offertes, verslagen en opvolging. Dat gebeurt vanzelf: u kijkt het alleen na en drukt op versturen.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={KENNISMAKING}>Plan een kennismaking</ButtonLink>
@@ -122,10 +122,10 @@ function Live() {
       <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
           <Eyebrow>Zie het werken</Eyebrow>
-          <H2>Eén opdracht. Hubari zoekt het uit en zet het klaar.</H2>
+          <H2>Er komt iets binnen. Hubari zet het klaar.</H2>
         </div>
         <p className="max-w-[440px] text-lg leading-[1.6] text-muted-foreground">
-          Hubari zoekt de gegevens op in uw eigen software, maakt het concept en vraagt alleen wat het niet zeker weet.
+          Een aanvraag in de mail, een opname van de bouwplaats, een offerte zonder reactie: Hubari begint vanzelf, zoekt alles op in uw eigen software en legt alleen de keuzes aan u voor.
         </p>
       </Reveal>
       <Reveal>
@@ -270,7 +270,7 @@ function Employees() {
       <Reveal>
         <Eyebrow>AI-medewerkers</Eyebrow>
         <H2>Een team dat het voorbereidende werk doet</H2>
-        <Lead>Elke AI-medewerker doet één klus, met de software die u al heeft. U ziet wat ze klaarzetten en beslist zelf.</Lead>
+        <Lead>Elke AI-medewerker doet één klus, met de software die u al heeft. Eenmaal ingericht werken ze vanzelf: u hoeft geen opdrachten te typen. U ziet wat ze klaarzetten en beslist zelf.</Lead>
       </Reveal>
       <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {employees.map(([I, n, d]) => (

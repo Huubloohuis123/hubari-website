@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowUp,
+  CalendarClock,
   Check,
   FileText,
   Lock,
@@ -9,15 +9,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import iconMark from "@/assets/icon-512.png";
-import { Avatar, useInView, useReducedMotion, useTicker, useTyped } from "./ui";
+import { useInView, useReducedMotion, useTicker, useTyped } from "./ui";
 import { cn } from "@/lib/utils";
 import { logo } from "./logos";
 
 type Source = [LucideIcon | string, string, string];
 type Scenario = {
   tab: string;
-  person: [string, string, number];
-  prompt: string;
+  trigger: { mark: LucideIcon | string; label: string; text: string };
   agent: string;
   sources: Source[];
   result: string;
@@ -28,8 +27,7 @@ type Scenario = {
 const scenarios: Scenario[] = [
   {
     tab: "Offerte uit rapport",
-    person: ["JV", "Jan start een offerte", 0],
-    prompt: "Maak een offerte uit het rapport van Garagebedrijf Meijer, met onze tarieven.",
+    trigger: { mark: logo.outlook, label: "Nieuwe mail · 07:42", text: "Garagebedrijf Meijer: \u201cGraag een offerte voor de sanering, het rapport zit in de bijlage.\u201d" },
     agent: "Offertemaker",
     sources: [
       [logo.outlook, "Outlook", "Aanvraag van Garagebedrijf Meijer"],
@@ -43,8 +41,7 @@ const scenarios: Scenario[] = [
   },
   {
     tab: "Verslag bouwvergadering",
-    person: ["MB", "Marieke werkt een overleg uit", 1],
-    prompt: "Werk de bouwvergadering van vanochtend uit en zet de taken klaar.",
+    trigger: { mark: Mic, label: "Opname binnen · 10:18", text: "Bouwvergadering Dorpsstraat 12, 42 minuten, opgenomen op de telefoon" },
     agent: "Verslaglegger",
     sources: [
       [Mic, "Opname", "Bouwvergadering, 42 minuten"],
@@ -58,8 +55,7 @@ const scenarios: Scenario[] = [
   },
   {
     tab: "Offertes opvolgen",
-    person: ["PH", "Peter vraagt om een overzicht", 2],
-    prompt: "Welke offertes van vorige maand hebben nog geen reactie?",
+    trigger: { mark: CalendarClock, label: "Vaste controle · maandag 08:00", text: "Offertes van vorige maand die nog geen reactie hebben" },
     agent: "Opvolger",
     sources: [
       [logo.outlook, "Outlook", "Verzonden offertes"],
@@ -95,8 +91,6 @@ export function LiveScene() {
     }
   }, [tick, reduced]);
 
-  const prompt = useTyped(s.prompt, inView || reduced, 22);
-  const promptShown = reduced ? s.prompt : prompt;
   // bron i: 0 = wacht, 1 = leest, 2 = klaar
   const srcState = (i: number) => (t >= 6 + i * 1.5 + 1.5 ? 2 : t >= 5 + i * 1.5 ? 1 : 0);
   const reading = t >= 5 && t < 12;
@@ -107,24 +101,27 @@ export function LiveScene() {
 
   return (
     <div ref={ref} className="relative overflow-hidden rounded-2xl border border-border bg-muted bg-dots p-4 sm:p-8 lg:p-10">
-      {/* wie */}
-      <div className="mb-4 flex items-center gap-2">
-        <span key={idx} className="rise inline-flex items-center gap-2 rounded-full border border-border bg-background py-1 pl-1 pr-3 text-[13px] shadow-sm">
-          <Avatar initials={s.person[0]} tone={s.person[2]} className="size-6 text-[10px]" />
-          <span className="font-semibold">{s.person[1]}</span>
-        </span>
-      </div>
-
-      {/* opdracht */}
-      <div className="mx-auto mb-8 flex max-w-[680px] items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 shadow-float">
-        <img src={iconMark} alt="" className="size-5 shrink-0" />
-        <p className="min-h-[1.5em] flex-1 text-[15px] leading-snug">
-          {promptShown}
-          {!reduced && promptShown.length < s.prompt.length && <span className="caret" />}
-        </p>
-        <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg text-white transition-colors", t >= 4 ? "bg-primary" : "bg-border")}>
-          <ArrowUp size={16} strokeWidth={2} />
-        </span>
+      {/* wat er binnenkomt: niemand typt iets */}
+      <div className="mx-auto mb-8 max-w-[720px]">
+        <div key={idx} className="rise flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 shadow-float">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary">
+            {typeof s.trigger.mark === "string" ? <img src={s.trigger.mark} alt="" className="size-5 object-contain" /> : <s.trigger.mark size={18} strokeWidth={1.5} />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] text-muted-foreground">{s.trigger.label}</span>
+            <span className="block text-[15px] leading-snug">{s.trigger.text}</span>
+          </span>
+          <span
+            className={cn(
+              "hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors sm:inline-flex",
+              t >= 3 ? "bg-accent text-primary" : "bg-muted text-muted-foreground",
+            )}
+          >
+            {t >= 3 && <img src={iconMark} alt="" className="size-3.5" />}
+            {t >= 3 ? "Hubari start vanzelf" : "Binnengekomen"}
+          </span>
+        </div>
+        <p className="mt-3 text-center text-[13px] text-muted-foreground">Niemand hoeft iets te typen. Hubari ziet het binnenkomen en begint.</p>
       </div>
 
       <div className="grid items-start gap-4 lg:grid-cols-[300px_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-0">
