@@ -14,13 +14,13 @@ import {
   Receipt,
   ScanSearch,
 } from "lucide-react";
-import logo from "@/assets/hubari-logo.png";
 import iconMark from "@/assets/icon-512.png";
 import overzicht from "@/assets/overzicht.png";
 import medewerkersImg from "@/assets/medewerkers.png";
 import offertesImg from "@/assets/offertes.png";
 import blauwdrukImg from "@/assets/blauwdruk.png";
 import { BrowserFrame, ButtonLink, Container, Eyebrow, H2, Lead, Pill, Reveal, Section, icon, useInView, useReducedMotion } from "@/components/ui";
+import { Header, Footer } from "@/components/Layout";
 import { Diagram } from "@/components/Diagram";
 import { LiveScene } from "@/components/LiveScene";
 import { PlaudScene } from "@/components/PlaudScene";
@@ -51,35 +51,6 @@ export default function App() {
       </main>
       <Footer />
     </div>
-  );
-}
-
-const nav = [
-  ["Hoe het werkt", "#hoe-het-werkt"],
-  ["AI-medewerkers", "#medewerkers"],
-  ["Koppelingen", "#koppelingen"],
-  ["Veiligheid", "#veiligheid"],
-  ["Branches", "#branches"],
-] as const;
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
-      <Container className="flex h-16 items-center justify-between gap-6">
-        <a href="#top" aria-label="Hubari, naar boven">
-          <img src={logo} alt="Hubari" width={76} height={32} className="h-8 w-auto" />
-        </a>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hoofdmenu">
-          {nav.map(([l, h]) => (
-            <a key={h} href={h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
-          ))}
-        </nav>
-        <ButtonLink href="#contact" className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
-          <span className="sm:hidden">Kennismaking</span>
-          <span className="hidden sm:inline">Plan een kennismaking</span>
-        </ButtonLink>
-      </Container>
-    </header>
   );
 }
 
@@ -366,10 +337,6 @@ function Why() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-16 max-w-[600px] border-l-2 border-primary pl-6 text-lg leading-[1.6]">
-        <span className="font-semibold">Al dagelijks in gebruik:</span>{" "}
-        <span className="text-muted-foreground">bij gevelbouwer Facadis leest een systeem van de oprichter elke dag de bestekken voor de calculatie.</span>
-      </p>
       <Reveal className="mt-16">
         <BrowserFrame
           src={blauwdrukImg}
@@ -521,7 +488,7 @@ function Contact() {
         </Reveal>
         <Reveal className="rounded-xl border border-border bg-background p-8">
           <ul className="space-y-4">
-            <li><a href="tel:+31623647871" className="flex items-center gap-3 text-lg hover:text-primary"><Phone {...icon} className="text-muted-foreground" /> 06 23 64 78 71</a></li>
+            <li><a href="tel:+31623647871" className="flex items-center gap-3 text-lg hover:text-primary"><Phone {...icon} className="text-muted-foreground" /> +31 6 23 64 78 71</a></li>
             <li><a href="mailto:h.loohuis@hubari.nl" className="flex items-center gap-3 text-lg hover:text-primary"><Mail {...icon} className="text-muted-foreground" /> h.loohuis@hubari.nl</a></li>
             <li className="flex items-center gap-3 text-lg"><MapPin {...icon} className="text-muted-foreground" /> Oldenzaal</li>
           </ul>
@@ -531,17 +498,3 @@ function Contact() {
     </section>
   );
 }
-
-function Footer() {
-  return (
-    <footer className="border-t border-border">
-      <Container className="flex flex-col gap-4 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
-        <img src={logo} alt="Hubari" width={57} height={24} className="h-6 w-auto" />
-        <span>Hubari · Oldenzaal</span>
-        <span>KvK: volgt</span>
-        <span>Deze site gebruikt geen cookies.</span>
-      </Container>
-    </footer>
-  );
-}
-
