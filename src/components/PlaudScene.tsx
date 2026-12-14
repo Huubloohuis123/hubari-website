@@ -44,33 +44,58 @@ export function PlaudScene() {
 
   return (
     <div ref={ref} className="relative overflow-hidden rounded-2xl border border-border bg-muted bg-dots p-6 sm:p-10">
-      <div className="grid items-center gap-10 lg:grid-cols-[270px_150px_minmax(0,1fr)] lg:gap-0">
-        {/* telefoon */}
-        <div className="mx-auto w-[260px] rounded-[38px] border border-[#d9d6cf] bg-[#f1efea] p-2.5 shadow-product">
-          <div className="relative overflow-hidden rounded-[30px] border border-border bg-background">
-            <div className="mx-auto mt-2 h-5 w-20 rounded-full bg-[#ece9e3]" />
-            <div className="px-4 pb-5 pt-3">
-              <p className="text-[11px] text-muted-foreground">Dorpsstraat 12, Voorbeeldstad</p>
-              <p className="text-[14px] font-semibold">Bouwplaatsoverleg</p>
-              <div className="mt-4 flex items-center justify-between">
-                <span className={cn("flex items-center gap-1.5 text-[12px] font-semibold", recording ? "text-primary" : "text-ok")}>
-                  {recording ? <span className="size-2 animate-pulse rounded-full bg-primary" /> : <Check size={14} strokeWidth={2} />}
-                  {recording ? "Opname loopt" : allDone ? "Alles klaargezet" : "Hubari zet klaar…"}
+      <div className="grid items-center gap-10 lg:grid-cols-[310px_150px_minmax(0,1fr)] lg:gap-0">
+        {/* telefoon: iPhone-vorm, dun zwart randje, wit scherm */}
+        <div className="relative mx-auto w-[300px]">
+          {/* zijknoppen */}
+          <span aria-hidden className="absolute -left-[3px] top-[110px] h-7 w-[3px] rounded-l bg-[#2a2a2a]" />
+          <span aria-hidden className="absolute -left-[3px] top-[160px] h-12 w-[3px] rounded-l bg-[#2a2a2a]" />
+          <span aria-hidden className="absolute -left-[3px] top-[220px] h-12 w-[3px] rounded-l bg-[#2a2a2a]" />
+          <span aria-hidden className="absolute -right-[3px] top-[180px] h-16 w-[3px] rounded-r bg-[#2a2a2a]" />
+          <div className="rounded-[52px] bg-[#1c1c1e] p-[9px] shadow-product ring-1 ring-black/10">
+            <div className="relative flex h-[600px] flex-col overflow-hidden rounded-[44px] bg-white">
+              {/* statusbalk met Dynamic Island */}
+              <div className="relative flex h-[50px] shrink-0 items-center justify-between px-7 pt-1 text-[13px] font-semibold">
+                <span className="tabular-nums">9:41</span>
+                <span aria-hidden className="absolute left-1/2 top-[11px] h-[30px] w-[100px] -translate-x-1/2 rounded-full bg-black" />
+                <span className="flex items-center gap-1.5" aria-hidden>
+                  <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#141414" /><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#141414" /><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#141414" /><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#141414" /></svg>
+                  <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1A7.7 7.7 0 0 1 7.5 2.2Zm0 3.2c1.2 0 2.3.4 3.1 1.2l1.1-1.1a6 6 0 0 0-8.4 0l1.1 1.1c.8-.8 1.9-1.2 3.1-1.2Zm0 3.2c.4 0 .8.2 1 .4L7.5 10.1 6.5 9c.2-.3.6-.4 1-.4Z" fill="#141414" /></svg>
+                  <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#141414" strokeOpacity=".4" /><rect x="2" y="2" width="16" height="8" rx="2" fill="#141414" /><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="#141414" fillOpacity=".4" /></svg>
                 </span>
-                <span className="font-semibold tabular-nums text-[13px]">{clock}</span>
               </div>
-              <div className={cn("wave mt-3 flex h-10 items-center justify-between", !recording && "opacity-30")} aria-hidden>
-                {Array.from({ length: 28 }).map((_, i) => (
-                  <span key={i} style={{ height: `${30 + ((i * 37) % 70)}%`, animationDelay: `${(i * 83) % 900}ms`, animationPlayState: recording && !reduced ? "running" : "paused" }} />
-                ))}
+
+              <div className="flex flex-1 flex-col px-5 pb-3 pt-3">
+                <p className="text-[12px] text-muted-foreground">Dorpsstraat 12, Voorbeeldstad</p>
+                <p className="text-[17px] font-semibold tracking-[-0.01em]">Bouwplaatsoverleg</p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className={cn("flex items-center gap-1.5 text-[13px] font-semibold", recording ? "text-primary" : "text-ok")}>
+                    {recording ? <span className="size-2 animate-pulse rounded-full bg-primary" /> : <Check size={14} strokeWidth={2} />}
+                    {recording ? "Opname loopt" : allDone ? "Alles klaargezet" : "Hubari zet klaar…"}
+                  </span>
+                  <span className="text-[15px] font-semibold tabular-nums">{clock}</span>
+                </div>
+                <div className={cn("wave mt-4 flex h-12 items-center justify-between", !recording && "opacity-30")} aria-hidden>
+                  {Array.from({ length: 32 }).map((_, i) => (
+                    <span key={i} style={{ height: `${30 + ((i * 37) % 70)}%`, animationDelay: `${(i * 83) % 900}ms`, animationPlayState: recording && !reduced ? "running" : "paused" }} />
+                  ))}
+                </div>
+                <div className="mt-5 flex-1 space-y-2 overflow-hidden">
+                  {transcript.slice(0, reduced ? transcript.length : lines).map(([who, txt], i) => (
+                    <div key={i} className={cn("rise flex gap-2", who === "K" && "flex-row-reverse text-right")}>
+                      <span className={cn("rounded-2xl px-3 py-2 text-[13px] leading-snug", who === "U" ? "bg-muted" : "bg-accent")}>{txt}</span>
+                    </div>
+                  ))}
+                </div>
+                {/* opnameknop */}
+                <div className="mt-3 flex justify-center">
+                  <span className={cn("flex size-14 items-center justify-center rounded-full border-[3px]", recording ? "border-primary/30" : "border-border")}>
+                    <span className={cn("transition-all", recording ? "size-5 rounded-md bg-primary" : "size-10 rounded-full bg-primary/80")} />
+                  </span>
+                </div>
               </div>
-              <div className="mt-4 h-[196px] space-y-2 overflow-hidden">
-                {transcript.slice(0, reduced ? transcript.length : lines).map(([who, txt], i) => (
-                  <div key={i} className={cn("rise flex gap-2", who === "K" && "flex-row-reverse text-right")}>
-                    <span className={cn("rounded-lg px-2.5 py-1.5 text-[12px] leading-snug", who === "U" ? "bg-muted" : "bg-accent")}>{txt}</span>
-                  </div>
-                ))}
-              </div>
+              {/* home-balk */}
+              <span aria-hidden className="mx-auto mb-2 h-[5px] w-[120px] shrink-0 rounded-full bg-black" />
             </div>
           </div>
         </div>
