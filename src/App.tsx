@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  CalendarCheck,
+  GraduationCap,
+  Handshake,
+  ShieldCheck,
+  UserRound,
   Calculator,
   Check,
   ChevronDown,
@@ -489,9 +494,43 @@ function Start() {
           </li>
         ))}
       </ol>
+      <Reveal className="mt-16">
+        <div className="grid gap-10 rounded-2xl border border-border bg-muted p-8 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="relative flex size-10 items-center justify-center rounded-full border border-primary bg-background text-primary">
+                <Handshake {...icon} />
+              </span>
+              <span className="text-sm font-semibold text-primary">Daarna</span>
+            </div>
+            <h3 className="mt-6 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em]">Uw vaste AI-partner</h3>
+            <p className="mt-4 max-w-[480px] text-lg leading-[1.6] text-muted-foreground">
+              Wij blijven. U heeft één vast aanspreekpunt dat regelmatig langskomt, uw team leert werken met Hubari en AI, en samen met u kiest welke klus de volgende is.
+            </p>
+          </div>
+          <ul className="grid content-center gap-x-8 gap-y-6 sm:grid-cols-2">
+            {partner.map(([I, t, d]) => (
+              <li key={t} className="flex gap-3">
+                <I {...icon} className="mt-0.5 shrink-0 text-primary" />
+                <span>
+                  <span className="block font-semibold">{t}</span>
+                  <span className="mt-1 block text-[15px] leading-[1.55] text-muted-foreground">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
     </Section>
   );
 }
+
+const partner = [
+  [UserRound, "Eén vast aanspreekpunt", "Geen helpdesk, maar iemand die uw bedrijf kent."],
+  [CalendarCheck, "Regelmatig langs", "We kijken samen wat werkt en wat beter kan."],
+  [GraduationCap, "Uw team leert mee", "Uitleg op de werkvloer, in gewone taal."],
+  [ShieldCheck, "Veilig AI-gebruik", "Gebruiken collega's ChatGPT? We spreken af wat veilig kan."],
+] as const;
 
 function Contact() {
   return (
