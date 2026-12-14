@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/600.css";
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--primary);
+  --color-ok: var(--ok);
+  --shadow-product: var(--shadow-product);
+  --shadow-float: var(--shadow-float);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #141414;
+  --primary: #c2490f;
+  --primary-hover: #a13c0b;
+  --primary-foreground: #ffffff;
+  --muted: #f7f6f3;
+  --muted-foreground: #5e5e5e;
+  --accent: #fbeee7;
+  --border: #e8e6e1;
+  --ok: #2f7d4f;
+  --shadow-product: 0 32px 64px -24px rgb(20 20 20 / 0.14), 0 8px 24px -8px rgb(20 20 20 / 0.06);
+  --shadow-float: 0 16px 40px -12px rgb(20 20 20 / 0.16), 0 2px 6px rgb(20 20 20 / 0.05);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+.bg-dots { background-image: radial-gradient(circle, #dedbd4 1px, transparent 1.2px); background-size: 16px 16px; }
+.highlight { background-image: linear-gradient(transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%); padding: 0 .04em; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* bewegende stippellijnen */
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.flow { stroke-dasharray: 3 5; animation: dash 1.2s linear infinite; }
+@keyframes pulse-ring { 0% { transform: scale(.85); opacity: .6; } 100% { transform: scale(1.6); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .45s ease both; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { display: inline-block; width: 1.5px; height: 1em; background: currentColor; margin-left: 1px; vertical-align: -2px; animation: blink 1s step-end infinite; }
+@keyframes wave { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.wave span { display: block; width: 3px; border-radius: 2px; background: var(--primary); transform-origin: center; animation: wave 1s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 60s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.progress { transform-origin: left; animation: progress linear forwards; }

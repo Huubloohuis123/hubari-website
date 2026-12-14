@@ -1,0 +1,547 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Calculator,
+  Check,
+  ChevronDown,
+  FileText,
+  Footprints,
+  Languages,
+  Layers,
+  Mail,
+  MapPin,
+  Phone,
+  Receipt,
+  ScanSearch,
+} from "lucide-react";
+import logo from "@/assets/hubari-logo.png";
+import iconMark from "@/assets/icon-512.png";
+import overzicht from "@/assets/overzicht.png";
+import medewerkersImg from "@/assets/medewerkers.png";
+import offertesImg from "@/assets/offertes.png";
+import blauwdrukImg from "@/assets/blauwdruk.png";
+import { BrowserFrame, ButtonLink, Container, Eyebrow, H2, Lead, Pill, Reveal, Section, icon, useInView, useReducedMotion } from "@/components/ui";
+import { Diagram } from "@/components/Diagram";
+import { LiveScene } from "@/components/LiveScene";
+import { PlaudScene } from "@/components/PlaudScene";
+import { KoppelWeb } from "@/components/KoppelWeb";
+import { TeamScene } from "@/components/TeamScene";
+import { cn } from "@/lib/utils";
+
+const MAILTO = "mailto:h.loohuis@hubari.nl?subject=Kennismaking%20Hubari";
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      <main>
+        <Hero />
+        <Live />
+        <Problem />
+        <HowItWorks />
+        <Plaud />
+        <Employees />
+        <Koppelingen />
+        <Team />
+        <Why />
+        <Security />
+        <Branches />
+        <Start />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const nav = [
+  ["Hoe het werkt", "#hoe-het-werkt"],
+  ["AI-medewerkers", "#medewerkers"],
+  ["Koppelingen", "#koppelingen"],
+  ["Veiligheid", "#veiligheid"],
+  ["Branches", "#branches"],
+] as const;
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
+      <Container className="flex h-16 items-center justify-between gap-6">
+        <a href="#top" aria-label="Hubari, naar boven">
+          <img src={logo} alt="Hubari" width={76} height={32} className="h-8 w-auto" />
+        </a>
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hoofdmenu">
+          {nav.map(([l, h]) => (
+            <a key={h} href={h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
+          ))}
+        </nav>
+        <ButtonLink href="#contact" className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
+          <span className="sm:hidden">Kennismaking</span>
+          <span className="hidden sm:inline">Plan een kennismaking</span>
+        </ButtonLink>
+      </Container>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="overflow-hidden pb-16 pt-12 md:pb-24 md:pt-28">
+      <Container className="grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <Reveal>
+          <Pill className="h-8 text-sm">Koppelen · Voorbereiden · U beslist</Pill>
+          <h1 className="mt-6 text-[42px] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[64px]">
+            De digitale <span className="highlight">binnendienst</span> voor technische bedrijven
+          </h1>
+          <p className="mt-6 max-w-[600px] text-lg leading-[1.6] text-muted-foreground">
+            Hubari koppelt de software die u al heeft en laat AI-medewerkers het papierwerk voorbereiden: offertes, verslagen en opvolging. U kijkt het na en drukt op versturen.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="#contact">Plan een kennismaking</ButtonLink>
+            <ButtonLink href="#live" variant="secondary">Zie het werken</ButtonLink>
+          </div>
+          <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur · Oldenzaal</p>
+        </Reveal>
+        <Reveal className="relative lg:-mr-40">
+          <BrowserFrame src={overzicht} alt="Overzichtsscherm van de Hubari-app" priority caption={null} />
+          <QuoteCard />
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+const quoteLines = [
+  ["Golfplaten dak verwijderen, 186 m²", "€ 3.720", "rapport p. 4"],
+  ["Vloerzeil met asbesthoudende rug, 42 m²", "€ 1.890", "rapport p. 7"],
+  ["Eindcontrole laboratorium", "€ 1.200", "uw tarieven"],
+] as const;
+
+function QuoteCard() {
+  return (
+    <div className="relative mt-6 w-full rounded-xl border border-border bg-background p-5 shadow-product sm:absolute sm:-bottom-10 sm:-left-10 sm:mt-0 sm:w-[380px]">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm font-semibold">Conceptofferte · Bouwbedrijf Hendriks</p>
+        <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-primary">Wacht op akkoord</span>
+      </div>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {quoteLines.map(([t, a, s]) => (
+          <li key={t} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3">
+            <span className="text-sm">{t}</span>
+            <span className="text-sm font-semibold">{a}</span>
+            <span className="mt-1 w-fit rounded border border-border px-1.5 text-xs text-muted-foreground">{s}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex items-center justify-between">
+        <span className="text-xs text-muted-foreground">3 bronnen · fictief voorbeeld</span>
+        <span className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground">Goedkeuren</span>
+      </div>
+    </div>
+  );
+}
+
+function Live() {
+  return (
+    <Section id="live" className="pt-8 md:pt-16">
+      <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <Eyebrow>Zie het werken</Eyebrow>
+          <H2>Eén opdracht. Hubari zoekt het uit en zet het klaar.</H2>
+        </div>
+        <p className="max-w-[440px] text-lg leading-[1.6] text-muted-foreground">
+          Hubari zoekt de gegevens op in uw eigen software, maakt het concept en vraagt alleen wat het niet zeker weet.
+        </p>
+      </Reveal>
+      <Reveal>
+        <LiveScene />
+      </Reveal>
+    </Section>
+  );
+}
+
+function Problem() {
+  const quotes = [
+    "Een offerte maken uit een rapport of bestek kost uren.",
+    "Hetzelfde gegeven tik ik over in drie programma's.",
+    "Na een bouwvergadering zit ik nog een half uur te tikken.",
+  ];
+  return (
+    <Section alt>
+      <Reveal>
+        <H2>Het ERP staat er. Alles eromheen niet.</H2>
+        <Lead>
+          In de meeste technische bedrijven zit het werk niet ín de software, maar ertussen. Een aanvraag komt binnen per mail, iemand zoekt de gegevens op in drie programma's, tikt alles over in een offerte en vergeet daarna op te volgen. Softwareleveranciers bouwen AI in hun eigen pakket. Hubari doet het werk tussen de pakketten.
+        </Lead>
+      </Reveal>
+      <div className="mt-16 grid gap-6 md:grid-cols-3">
+        {quotes.map((q) => (
+          <Reveal key={q} className="rounded-xl border border-border bg-background p-8">
+            <span aria-hidden className="block text-[48px] font-semibold leading-none text-primary">“</span>
+            <p className="mt-2 text-lg leading-[1.6]">{q}</p>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const steps = [
+  ["1. Koppelen", "Hubari leest mee met uw mail, documenten, opnames en programma's. U hoeft niets te verhuizen."],
+  ["2. Voorbereiden", "AI-medewerkers zetten het werk klaar: een conceptofferte, een verslag, een herinnering om na te bellen. Bij elke regel staat de bron."],
+  ["3. U beslist", "U kijkt het na en keurt goed. Er gaat niets de deur uit zonder uw akkoord, en alles staat in een logboek."],
+] as const;
+const STEP_MS = 5000;
+
+function HowItWorks() {
+  const [open, setOpen] = useState(0);
+  const [manual, setManual] = useState(false);
+  const [ref, inView] = useInView<HTMLDivElement>(false, 0.3);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (!inView || manual || reduced) return;
+    const t = setTimeout(() => setOpen((o) => (o + 1) % steps.length), STEP_MS);
+    return () => clearTimeout(t);
+  }, [open, inView, manual, reduced]);
+
+  return (
+    <Section id="hoe-het-werkt">
+      <div ref={ref} className="grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <Reveal>
+          <Eyebrow>Hoe het werkt</Eyebrow>
+          <H2>Drie stappen, en u houdt de regie</H2>
+          <div className="mt-10 border-t border-border">
+            {steps.map(([t, b], i) => {
+              const isOpen = open === i;
+              return (
+                <div key={t} className="relative border-b border-border">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => { setOpen(i); setManual(true); }}
+                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-[22px] font-semibold tracking-[-0.02em]"
+                    >
+                      <span className={cn("transition-colors", !isOpen && "text-muted-foreground")}>{t}</span>
+                      <ChevronDown {...icon} className={cn("shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
+                    </button>
+                  </h3>
+                  <div className={cn("grid transition-[grid-template-rows] duration-300", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                    <p className="overflow-hidden text-lg leading-[1.6] text-muted-foreground"><span className="block pb-6">{b}</span></p>
+                  </div>
+                  {isOpen && inView && !manual && !reduced && (
+                    <span key={open} className="progress absolute -bottom-px left-0 h-0.5 w-full bg-primary" style={{ animationDuration: `${STEP_MS}ms` }} />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
+        <Reveal>
+          <Diagram active={open} />
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+function Plaud() {
+  return (
+    <Section alt>
+      <div className="grid items-end gap-6 lg:grid-cols-2">
+        <Reveal>
+          <Eyebrow>Gesprekken en opnames</Eyebrow>
+          <H2>Klaar voordat u achter uw bureau zit</H2>
+        </Reveal>
+        <Reveal>
+          <p className="max-w-[520px] text-lg leading-[1.6] text-muted-foreground">
+            Neem het gesprek op de bouwplaats op met uw telefoon of een klein opnameapparaat. Hubari maakt er een verslag, taken en een conceptmail van, en zet ze klaar in de software die u al heeft.
+          </p>
+        </Reveal>
+      </div>
+      <Reveal className="mt-12">
+        <PlaudScene />
+      </Reveal>
+      <p className="mt-4 text-sm text-muted-foreground">Fictief voorbeeld. Vraag altijd toestemming voordat u een gesprek opneemt.</p>
+    </Section>
+  );
+}
+
+const employees = [
+  [Mail, "Postbode", "Leest mail en WhatsApp en zet elk bericht bij de juiste klant."],
+  [FileText, "Rapportlezer", "Leest rapporten en bestekken en haalt elke bron eruit, met de pagina erbij."],
+  [Calculator, "Offertemaker", "Rekent met uw eigen tarieven een conceptofferte uit."],
+  [Phone, "Opvolger", "Houdt bij welke klant nog niet reageerde en zegt wie u kunt nabellen."],
+  [Receipt, "Finance", "Zet betalingen en klantgegevens klaar voor boekhouding en CRM."],
+] as const;
+
+function Employees() {
+  return (
+    <Section id="medewerkers">
+      <Reveal>
+        <Eyebrow>AI-medewerkers</Eyebrow>
+        <H2>Een team dat het voorbereidende werk doet</H2>
+        <Lead>Elke AI-medewerker doet één klus, met de software die u al heeft. U ziet wat ze klaarzetten en beslist zelf.</Lead>
+      </Reveal>
+      <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {employees.map(([I, n, d]) => (
+          <Reveal key={n} className="rounded-xl border border-border p-6">
+            <I {...icon} className="text-primary" />
+            <h3 className="mt-6 font-semibold">{n}</h3>
+            <p className="mt-2 text-sm leading-[1.6] text-muted-foreground">{d}</p>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal className="mt-16">
+        <BrowserFrame src={medewerkersImg} alt="Scherm met de AI-medewerkers in de Hubari-app" maxHeight={[480, 280]} />
+      </Reveal>
+      <p className="mt-2 text-sm text-muted-foreground">Mist u een medewerker? Beschrijf de klus, dan zetten wij hem voor u klaar.</p>
+    </Section>
+  );
+}
+
+function Koppelingen() {
+  return (
+    <Section id="koppelingen" alt>
+      <Reveal className="mb-14">
+        <Eyebrow>Koppelingen</Eyebrow>
+        <H2>Werkt met de software die u al heeft</H2>
+        <Lead>U hoeft niets te verhuizen. Hubari koppelt wat er al is. Heeft een programma geen koppeling, dan werken we via een export of via de browser.</Lead>
+      </Reveal>
+      <KoppelWeb />
+    </Section>
+  );
+}
+
+function Team() {
+  return (
+    <Section>
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+        <Reveal>
+          <div className="mb-4 flex items-center gap-3">
+            <p className="text-sm font-semibold text-primary">Samenwerken</p>
+            <span className="rounded-full border border-border px-2 py-0.5 text-[12px] text-muted-foreground">In ontwikkeling</span>
+          </div>
+          <H2>Eén omgeving voor het hele team</H2>
+          <Lead>Iedere collega ziet wat er voor hem klaarstaat. U stuurt een klus met één klik door, en iedereen ziet alleen wat hij mag zien.</Lead>
+          <ul className="mt-8 space-y-3">
+            {[
+              "Een eigen klaarzet-lijst per collega",
+              "Vragen stellen en doorsturen in de klus zelf",
+              "Rechten per rol: calculatie, binnendienst, uitvoering",
+            ].map((t) => (
+              <li key={t} className="flex items-center gap-3 text-[16px]">
+                <Check {...icon} className="shrink-0 text-primary" /> {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal>
+          <TeamScene />
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
+const reasons = [
+  [Languages, "Wij spreken uw taal.", "Tekening, bestek, calculatie, werkvoorbereiding: Hubari is opgericht door een werktuigbouwkundig ingenieur. U hoeft uw werk niet uit te leggen."],
+  [Footprints, "Eerst meelopen, dan bouwen.", "Geen vragenlijst. We kijken mee op de zaak, tekenen een blauwdruk van uw bedrijf en bouwen dan de eerste medewerker op uw eigen werk."],
+  [Layers, "Over al uw software heen.", "Geen nieuw pakket dat u moet leren, maar de laag die uw bestaande programma's laat samenwerken."],
+  [ScanSearch, "Controleerbaar tot op de pagina.", "Bij elk getal staat waar het vandaan komt. Zo controleert u een offerte in seconden in plaats van in een uur."],
+] as const;
+
+function Why() {
+  return (
+    <Section alt>
+      <Reveal>
+        <Eyebrow>Waarom Hubari</Eyebrow>
+        <H2>Gebouwd door een ingenieur, niet door een softwareverkoper</H2>
+      </Reveal>
+      <div className="mt-16 grid border-t border-border sm:grid-cols-2">
+        {reasons.map(([I, t, d], i) => (
+          <Reveal key={t} className={cn("border-b border-border py-10 sm:px-10", i % 2 === 0 ? "sm:border-r sm:pl-0" : "sm:pr-0")}>
+            <I {...icon} className="text-primary" />
+            <h3 className="mt-6 text-lg font-semibold">{t}</h3>
+            <p className="mt-2 max-w-[600px] text-lg leading-[1.6] text-muted-foreground">{d}</p>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-16 max-w-[600px] border-l-2 border-primary pl-6 text-lg leading-[1.6]">
+        <span className="font-semibold">Al dagelijks in gebruik:</span>{" "}
+        <span className="text-muted-foreground">bij gevelbouwer Facadis leest een systeem van de oprichter elke dag de bestekken voor de calculatie.</span>
+      </p>
+      <Reveal className="mt-16">
+        <BrowserFrame
+          src={blauwdrukImg}
+          alt="De blauwdruk van een bedrijf in de Hubari-app"
+          caption="De blauwdruk: uw software, uw werkstromen en waar de tijd weglekt. Fictief voorbeeld."
+          maxHeight={[560, 280]}
+        />
+      </Reveal>
+    </Section>
+  );
+}
+
+const routes = [
+  ["Standaard", "Zakelijke AI", "Zakelijke voorwaarden, uw gegevens worden niet gebruikt om AI te trainen."],
+  ["Op aanvraag", "Europese route", "De verwerking blijft in Europa."],
+  ["Op offerte", "Bij u in huis", "Hubari op uw eigen server."],
+] as const;
+
+function Security() {
+  return (
+    <Section id="veiligheid">
+      <Reveal>
+        <Eyebrow>Veiligheid</Eyebrow>
+        <H2>U beslist ook waar uw gegevens heen gaan</H2>
+        <Lead>Veel collega's gebruiken al gratis AI-apps, vaak met klantgegevens. Hubari brengt eerst in kaart wat waar heen mag, en legt eerlijk uit welke route bij u past.</Lead>
+      </Reveal>
+      <div className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div aria-hidden className="absolute left-5 right-5 top-[52px] hidden h-px bg-border md:block" />
+        {routes.map(([label, t, d], i) => (
+          <Reveal key={t} className="relative">
+            <p className="h-6 text-[13px] text-muted-foreground">{label}</p>
+            <span className="relative mt-2 flex size-10 items-center justify-center rounded-full border border-primary bg-background text-sm font-semibold text-primary">{i + 1}</span>
+            <h3 className="mt-6 text-lg font-semibold">{t}</h3>
+            <p className="mt-2 max-w-[360px] text-lg leading-[1.6] text-muted-foreground">{d}</p>
+          </Reveal>
+        ))}
+      </div>
+      <ul className="mt-16 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:gap-10">
+        {["Niets de deur uit zonder uw akkoord", "Elke actie in een logboek", "Koppelingen alleen met de rechten die nodig zijn"].map((t) => (
+          <li key={t} className="flex items-center gap-2 text-sm">
+            <Check {...icon} className="shrink-0 text-primary" /> {t}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+const branches = [
+  { name: "Asbestsanering en sloop", line: "Van inventarisatierapport naar conceptofferte, met bij elke regel de pagina waar het vandaan komt.", from: "Inventarisatierapport", to: "Conceptofferte met bronnen", img: true },
+  { name: "Metaal en machinebouw", line: "Van tekening of aanvraag naar een calculatie en de werkvoorbereiding.", from: "Tekening of aanvraag", to: "Calculatie en werkvoorbereiding" },
+  { name: "Gevelbouw", line: "Van bestek naar calculatie, zonder alles over te tikken.", from: "Bestek", to: "Calculatie" },
+  { name: "Grond-, weg- en waterbouw", line: "Van aanbestedingsstukken naar een inschrijving.", from: "Aanbestedingsstukken", to: "Inschrijving" },
+];
+
+function Branches() {
+  const [tab, setTab] = useState(0);
+  const b = branches[tab];
+  return (
+    <Section id="branches" alt>
+      <Reveal>
+        <Eyebrow>Branches</Eyebrow>
+        <H2>Per branche, in de taal van uw vak</H2>
+      </Reveal>
+      <div role="tablist" aria-label="Branches" className="no-scrollbar mt-12 flex gap-2 overflow-x-auto border-b border-border">
+        {branches.map((x, i) => (
+          <button
+            key={x.name}
+            role="tab"
+            type="button"
+            aria-selected={tab === i}
+            onClick={() => setTab(i)}
+            className={cn(
+              "-mb-px shrink-0 border-b-2 px-1 pb-4 pr-6 text-left text-[15px] font-semibold transition-colors",
+              tab === i ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {x.name}
+          </button>
+        ))}
+      </div>
+      <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <p className="max-w-[520px] text-lg leading-[1.6] text-muted-foreground">{b.line}</p>
+        <div key={tab} className="rise">
+          <div className="bg-dots relative rounded-xl border border-border bg-background p-6 sm:p-8">
+            <div className="grid grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[minmax(0,1fr)_88px_minmax(0,1fr)]">
+              <div className="flex items-center gap-3 rounded-lg border border-border bg-background p-3 shadow-sm">
+                <FileText {...icon} className="shrink-0 text-muted-foreground" />
+                <span className="text-[14px] font-semibold leading-tight">{b.from}</span>
+              </div>
+              <div className="relative flex items-center justify-center">
+                <svg viewBox="0 0 88 10" className="absolute inset-x-0 top-1/2 h-2 w-full -translate-y-1/2" preserveAspectRatio="none" aria-hidden>
+                  <line x1="0" y1="5" x2="88" y2="5" stroke="var(--primary)" strokeWidth="1.2" className="flow" vectorEffect="non-scaling-stroke" />
+                </svg>
+                <span className="relative flex size-11 items-center justify-center rounded-full border border-primary bg-background">
+                  <img src={iconMark} alt="" className="size-6" />
+                </span>
+              </div>
+              <div className="flex items-center gap-3 rounded-lg border border-primary/40 bg-accent p-3">
+                <ArrowRight {...icon} className="shrink-0 text-primary" />
+                <span className="text-[14px] font-semibold leading-tight">{b.to}</span>
+              </div>
+            </div>
+            <p className="mt-6 text-center text-[13px] text-muted-foreground">U keurt alles goed voordat het verstuurd wordt.</p>
+          </div>
+          {b.img && <BrowserFrame src={offertesImg} alt="Offertes in de Hubari-app" className="mt-6" maxHeight={[360, 220]} />}
+        </div>
+      </div>
+      <p className="mt-12 text-sm text-muted-foreground">Uw branche staat er niet bij? Het werk tussen de programma's lijkt overal op elkaar.</p>
+    </Section>
+  );
+}
+
+const startSteps = [
+  ["Kennismaking", "We komen een uur langs en kijken hoe het werk nu loopt.", "Gratis"],
+  ["Blauwdruk", "U krijgt een tekening van uw software en werkstromen, met de plekken waar tijd weglekt.", "Gratis"],
+  ["Eerste AI-medewerker", "We bouwen de oplossing voor één klus, op uw eigen werk.", "Vaste prijs vooraf"],
+] as const;
+
+function Start() {
+  return (
+    <Section>
+      <Reveal>
+        <Eyebrow>Zo begint u</Eyebrow>
+        <H2>Klein beginnen, met één klus</H2>
+      </Reveal>
+      <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+        <div aria-hidden className="absolute left-5 right-[33%] top-5 hidden border-t border-dashed border-primary/50 md:block" />
+        {startSteps.map(([t, d, l], i) => (
+          <li key={t} className="relative">
+            <span className="relative flex size-10 items-center justify-center rounded-full border border-primary bg-background text-sm font-semibold text-primary">{i + 1}</span>
+            <h3 className="mt-6 text-lg font-semibold">{t}</h3>
+            <p className="mt-2 max-w-[360px] text-lg leading-[1.6] text-muted-foreground">{d}</p>
+            <span className="mt-4 inline-flex rounded-full bg-accent px-3 py-1 text-sm font-semibold text-primary">{l}</span>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="bg-accent py-16 md:py-32">
+      <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <Reveal>
+          <H2>Wat is bij u het klusje waar elke week weer tijd in gaat?</H2>
+          <Lead className="text-foreground/75">Plan een kennismaking. We komen langs, kijken mee en maken gratis een blauwdruk. Daarna beslist u zelf.</Lead>
+        </Reveal>
+        <Reveal className="rounded-xl border border-border bg-background p-8">
+          <ul className="space-y-4">
+            <li><a href="tel:+31623647871" className="flex items-center gap-3 text-lg hover:text-primary"><Phone {...icon} className="text-muted-foreground" /> 06 23 64 78 71</a></li>
+            <li><a href="mailto:h.loohuis@hubari.nl" className="flex items-center gap-3 text-lg hover:text-primary"><Mail {...icon} className="text-muted-foreground" /> h.loohuis@hubari.nl</a></li>
+            <li className="flex items-center gap-3 text-lg"><MapPin {...icon} className="text-muted-foreground" /> Oldenzaal</li>
+          </ul>
+          <ButtonLink href={MAILTO} className="mt-8 w-full">Plan een kennismaking</ButtonLink>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-border">
+      <Container className="flex flex-col gap-4 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <img src={logo} alt="Hubari" width={57} height={24} className="h-6 w-auto" />
+        <span>Hubari · Oldenzaal</span>
+        <span>KvK: volgt</span>
+        <span>Deze site gebruikt geen cookies.</span>
+      </Container>
+    </footer>
+  );
+}
+
