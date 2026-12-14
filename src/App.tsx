@@ -72,10 +72,10 @@ function Hero() {
             Hubari koppelt de software die u al heeft en laat AI-medewerkers het papierwerk voorbereiden: offertes, verslagen en opvolging. U kijkt het na en drukt op versturen.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="#contact">Plan een kennismaking</ButtonLink>
+            <ButtonLink href={KENNISMAKING}>Plan een kennismaking</ButtonLink>
             <ButtonLink href="#live" variant="secondary">Zie het werken</ButtonLink>
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur (MSc) · Oldenzaal</p>
+          <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur (ir.) · Oldenzaal</p>
         </Reveal>
         <Reveal className="relative lg:-mr-40">
           <BrowserFrame src={overzicht} alt="Overzichtsscherm van de Hubari-app" priority caption={null} />
@@ -296,14 +296,14 @@ function Team() {
 
 const compare = [
   ["Voor wie", "Elk bedrijf: webshops, praktijken, marketing.", "Alleen technische bedrijven met projectwerk."],
-  ["Wie het bouwt", "Een marketeer of softwarebouwer.", "Een werktuigbouwkundig ingenieur (MSc)."],
+  ["Wie het bouwt", "Een marketeer of softwarebouwer.", "Een werktuigbouwkundig ingenieur (ir.)."],
   ["Waar het om draait", "Websites, advertenties, chatbots.", "Tekeningen, bestekken, rapporten, calculaties en werkvoorbereiding."],
   ["Wat u moet uitleggen", "Hoe uw vak werkt.", "Niets. We spreken uw taal en lopen eerst mee."],
   ["Wat u krijgt", "Het resultaat.", "Het resultaat, met bij elk getal de bron tot op de pagina."],
 ] as const;
 
 const reasons = [
-  [Languages, "Wij spreken uw taal.", "Tekening, bestek, calculatie, werkvoorbereiding: Hubari is opgericht door een werktuigbouwkundig ingenieur (ir., MSc Mechanical Engineering). U hoeft uw werk niet uit te leggen."],
+  [Languages, "Wij spreken uw taal.", "Tekening, bestek, calculatie, werkvoorbereiding: Hubari is opgericht door een werktuigbouwkundig ingenieur (ir.). U hoeft uw werk niet uit te leggen."],
   [Footprints, "Eerst meelopen, dan bouwen.", "Geen vragenlijst. We kijken mee op de zaak, tekenen een blauwdruk van uw bedrijf en bouwen dan de eerste medewerker op uw eigen werk."],
   [Layers, "Over al uw software heen.", "Geen nieuw pakket dat u moet leren, maar de laag die uw bestaande programma's laat samenwerken."],
   [ScanSearch, "Controleerbaar tot op de pagina.", "Bij elk getal staat waar het vandaan komt. Zo controleert u een offerte in seconden in plaats van in een uur."],
@@ -538,7 +538,7 @@ const faqs = [
   ["We gebruiken al ChatGPT. Wat voegt Hubari toe?", "ChatGPT moet u zelf bedienen en kent uw bedrijf niet. Hubari werkt met uw eigen documenten, tarieven en software, zet het werk klaar en laat bij elke regel zien waar het vandaan komt. En we spreken af wat veilig kan met klantgegevens."],
   ["Wat gebeurt er met onze gegevens?", "We gebruiken zakelijke AI-diensten die niet trainen op uw gegevens, en leggen vooraf vast wat waar heen gaat in een verwerkersovereenkomst. U kiest de route die past: standaard, in Europa of bij u in huis."],
   ["Wat als we willen stoppen?", "Dan stopt u. Uw gegevens blijven van u en u krijgt ze mee."],
-  ["Waarom een ingenieur?", "Omdat het papierwerk in een technisch bedrijf over techniek gaat: tekeningen, bestekken, rapporten en calculaties. Hubari is opgericht door een werktuigbouwkundig ingenieur (MSc). U hoeft uw werk niet uit te leggen."],
+  ["Waarom een ingenieur?", "Omdat het papierwerk in een technisch bedrijf over techniek gaat: tekeningen, bestekken, rapporten en calculaties. Hubari is opgericht door een werktuigbouwkundig ingenieur (ir.). U hoeft uw werk niet uit te leggen."],
 ] as const;
 
 function Faq() {

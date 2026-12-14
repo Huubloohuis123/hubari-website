@@ -22,7 +22,7 @@ export function Header({ base = "" }: { base?: string }) {
             <a key={h} href={base + h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
           ))}
         </nav>
-        <ButtonLink href={base + "#contact"} className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
+        <ButtonLink href="/kennismaking/" className="h-9 px-3 text-[13px] sm:h-11 sm:px-5 sm:text-[15px]">
           <span className="sm:hidden">Kennismaking</span>
           <span className="hidden sm:inline">Plan een kennismaking</span>
         </ButtonLink>
@@ -50,7 +50,7 @@ const cols: [string, [string, string][]][] = [
     ["Waarom Hubari", "#waarom"],
     ["Zo begint u", "#aanpak"],
     ["Veelgestelde vragen", "#vragen"],
-    ["Kennismaking plannen", "#contact"],
+    ["Kennismaking plannen", "/kennismaking/"],
   ]],
 ];
 
@@ -75,7 +75,7 @@ export function Footer({ base = "" }: { base?: string }) {
               <p className="text-[13px] text-muted-foreground">{title}</p>
               <ul className="mt-4 space-y-3">
                 {links.map(([l, h]) => (
-                  <li key={h}><a href={base + h} className="text-[15px] text-foreground hover:text-primary">{l}</a></li>
+                  <li key={h}><a href={h.startsWith("/") ? h : base + h} className="text-[15px] text-foreground hover:text-primary">{l}</a></li>
                 ))}
               </ul>
             </div>
