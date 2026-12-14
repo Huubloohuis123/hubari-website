@@ -8,7 +8,6 @@ import {
   UserRound,
   Calculator,
   Check,
-  ChevronDown,
   FileText,
   Footprints,
   Languages,
@@ -24,16 +23,16 @@ import overzicht from "@/assets/overzicht.png";
 import medewerkersImg from "@/assets/medewerkers.png";
 import offertesImg from "@/assets/offertes.png";
 import blauwdrukImg from "@/assets/blauwdruk.png";
-import { BrowserFrame, ButtonLink, Container, Eyebrow, H2, Lead, Pill, Reveal, Section, icon, useInView, useReducedMotion } from "@/components/ui";
+import { BrowserFrame, ButtonLink, Container, Eyebrow, H2, Lead, Pill, Reveal, Section, icon } from "@/components/ui";
 import { Header, Footer } from "@/components/Layout";
-import { Diagram } from "@/components/Diagram";
+import { OfficeScene } from "@/components/OfficeScene";
 import { LiveScene } from "@/components/LiveScene";
 import { PlaudScene } from "@/components/PlaudScene";
 import { KoppelWeb } from "@/components/KoppelWeb";
 import { TeamScene } from "@/components/TeamScene";
 import { cn } from "@/lib/utils";
 
-const MAILTO = "mailto:h.loohuis@hubari.nl?subject=Kennismaking%20Hubari";
+import { BOEK_URL, KENNISMAKING } from "@/config";
 
 export default function App() {
   return (
@@ -52,6 +51,7 @@ export default function App() {
         <Security />
         <Branches />
         <Start />
+        <Faq />
         <Contact />
       </main>
       <Footer />
@@ -75,7 +75,7 @@ function Hero() {
             <ButtonLink href="#contact">Plan een kennismaking</ButtonLink>
             <ButtonLink href="#live" variant="secondary">Zie het werken</ButtonLink>
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur · Oldenzaal</p>
+          <p className="mt-8 text-sm text-muted-foreground">Opgericht door een werktuigbouwkundig ingenieur (MSc) · Oldenzaal</p>
         </Reveal>
         <Reveal className="relative lg:-mr-40">
           <BrowserFrame src={overzicht} alt="Overzichtsscherm van de Hubari-app" priority caption={null} />
@@ -175,68 +175,28 @@ function Problem() {
   );
 }
 
-const steps = [
-  ["1. Koppelen", "Hubari leest mee met uw mail, documenten, opnames en programma's. U hoeft niets te verhuizen."],
-  ["2. Voorbereiden", "AI-medewerkers zetten het werk klaar: een conceptofferte, een verslag, een herinnering om na te bellen. Bij elke regel staat de bron."],
-  ["3. U beslist", "U kijkt het na en keurt goed. Er gaat niets de deur uit zonder uw akkoord, en alles staat in een logboek."],
-] as const;
-const STEP_MS = 5000;
-
 function HowItWorks() {
-  const [open, setOpen] = useState(0);
-  const [manual, setManual] = useState(false);
-  const [ref, inView] = useInView<HTMLDivElement>(false, 0.3);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (!inView || manual || reduced) return;
-    const t = setTimeout(() => setOpen((o) => (o + 1) % steps.length), STEP_MS);
-    return () => clearTimeout(t);
-  }, [open, inView, manual, reduced]);
-
   return (
     <Section id="hoe-het-werkt">
-      <div ref={ref} className="grid items-center gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <Reveal>
-          <Eyebrow>Hoe het werkt</Eyebrow>
-          <H2>Drie stappen, en u houdt de regie</H2>
-          <div className="mt-10 border-t border-border">
-            {steps.map(([t, b], i) => {
-              const isOpen = open === i;
-              return (
-                <div key={t} className="relative border-b border-border">
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => { setOpen(i); setManual(true); }}
-                      className="flex w-full items-center justify-between gap-4 py-6 text-left text-[22px] font-semibold tracking-[-0.02em]"
-                    >
-                      <span className={cn("transition-colors", !isOpen && "text-muted-foreground")}>{t}</span>
-                      <ChevronDown {...icon} className={cn("shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")} />
-                    </button>
-                  </h3>
-                  <div className={cn("grid transition-[grid-template-rows] duration-300", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-                    <p className="overflow-hidden text-lg leading-[1.6] text-muted-foreground"><span className="block pb-6">{b}</span></p>
-                  </div>
-                  {isOpen && inView && !manual && !reduced && (
-                    <span key={open} className="progress absolute -bottom-px left-0 h-0.5 w-full bg-primary" style={{ animationDuration: `${STEP_MS}ms` }} />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
-        <Reveal>
-          <Diagram active={open} />
-        </Reveal>
-      </div>
+      <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <Eyebrow>Zo werkt het</Eyebrow>
+          <H2>Eén bericht. Het kantoor doet het voorwerk.</H2>
+        </div>
+        <p className="max-w-[440px] text-lg leading-[1.6] text-muted-foreground">
+          U geeft de opdracht vanaf de bouwplaats. Hubari zet het werk uit bij de juiste afdeling. U beslist alleen bij echte keuzes.
+        </p>
+      </Reveal>
+      <Reveal>
+        <OfficeScene />
+      </Reveal>
     </Section>
   );
 }
 
 function Plaud() {
   return (
-    <Section alt>
+    <Section id="opnames" alt>
       <div className="grid items-end gap-6 lg:grid-cols-2">
         <Reveal>
           <Eyebrow>Gesprekken en opnames</Eyebrow>
@@ -334,8 +294,16 @@ function Team() {
   );
 }
 
+const compare = [
+  ["Voor wie", "Elk bedrijf: webshops, praktijken, marketing.", "Alleen technische bedrijven met projectwerk."],
+  ["Wie het bouwt", "Een marketeer of softwarebouwer.", "Een werktuigbouwkundig ingenieur (MSc)."],
+  ["Waar het om draait", "Websites, advertenties, chatbots.", "Tekeningen, bestekken, rapporten, calculaties en werkvoorbereiding."],
+  ["Wat u moet uitleggen", "Hoe uw vak werkt.", "Niets. We spreken uw taal en lopen eerst mee."],
+  ["Wat u krijgt", "Het resultaat.", "Het resultaat, met bij elk getal de bron tot op de pagina."],
+] as const;
+
 const reasons = [
-  [Languages, "Wij spreken uw taal.", "Tekening, bestek, calculatie, werkvoorbereiding: Hubari is opgericht door een werktuigbouwkundig ingenieur. U hoeft uw werk niet uit te leggen."],
+  [Languages, "Wij spreken uw taal.", "Tekening, bestek, calculatie, werkvoorbereiding: Hubari is opgericht door een werktuigbouwkundig ingenieur (ir., MSc Mechanical Engineering). U hoeft uw werk niet uit te leggen."],
   [Footprints, "Eerst meelopen, dan bouwen.", "Geen vragenlijst. We kijken mee op de zaak, tekenen een blauwdruk van uw bedrijf en bouwen dan de eerste medewerker op uw eigen werk."],
   [Layers, "Over al uw software heen.", "Geen nieuw pakket dat u moet leren, maar de laag die uw bestaande programma's laat samenwerken."],
   [ScanSearch, "Controleerbaar tot op de pagina.", "Bij elk getal staat waar het vandaan komt. Zo controleert u een offerte in seconden in plaats van in een uur."],
@@ -343,10 +311,25 @@ const reasons = [
 
 function Why() {
   return (
-    <Section alt>
+    <Section id="waarom" alt>
       <Reveal>
         <Eyebrow>Waarom Hubari</Eyebrow>
         <H2>Gebouwd door een ingenieur, niet door een softwareverkoper</H2>
+        <Lead>Er zijn genoeg bureaus die AI voor elk bedrijf bouwen: van webshop tot praktijk. Hubari doet één ding: technische bedrijven. Dat ziet u terug in hoe we werken.</Lead>
+      </Reveal>
+      <Reveal className="mt-12 overflow-hidden rounded-xl border border-border bg-background">
+        <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-border text-[13px] font-semibold">
+          <span className="px-5 py-4 text-muted-foreground" />
+          <span className="px-5 py-4 text-muted-foreground">Algemeen AI-bureau</span>
+          <span className="flex items-center gap-2 bg-accent px-5 py-4 text-primary"><img src={iconMark} alt="" className="size-4" /> Hubari</span>
+        </div>
+        {compare.map(([k, a, b]) => (
+          <div key={k} className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-border text-[15px] leading-[1.5] last:border-b-0">
+            <span className="px-5 py-4 font-semibold">{k}</span>
+            <span className="px-5 py-4 text-muted-foreground">{a}</span>
+            <span className="bg-accent/50 px-5 py-4">{b}</span>
+          </div>
+        ))}
       </Reveal>
       <div className="mt-16 grid border-t border-border sm:grid-cols-2">
         {reasons.map(([I, t, d], i) => (
@@ -412,8 +395,23 @@ const branches = [
   { name: "Grond-, weg- en waterbouw", line: "Van aanbestedingsstukken naar een inschrijving.", from: "Aanbestedingsstukken", to: "Inschrijving" },
 ];
 
+const slugs = ["asbest", "metaal", "gevelbouw", "gww"];
+
 function Branches() {
   const [tab, setTab] = useState(0);
+  useEffect(() => {
+    const kies = () => {
+      const m = location.hash.match(/^#branche-(.+)$/);
+      const i = m ? slugs.indexOf(m[1]) : -1;
+      if (i >= 0) {
+        setTab(i);
+        document.getElementById("branches")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    kies();
+    window.addEventListener("hashchange", kies);
+    return () => window.removeEventListener("hashchange", kies);
+  }, []);
   const b = branches[tab];
   return (
     <Section id="branches" alt>
@@ -478,7 +476,7 @@ const startSteps = [
 
 function Start() {
   return (
-    <Section>
+    <Section id="aanpak">
       <Reveal>
         <Eyebrow>Zo begint u</Eyebrow>
         <H2>Klein beginnen, met één klus</H2>
@@ -494,8 +492,8 @@ function Start() {
           </li>
         ))}
       </ol>
-      <Reveal className="mt-16">
-        <div className="grid gap-10 rounded-2xl border border-border bg-muted p-8 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+      <Reveal className="mt-16 scroll-mt-24">
+        <div id="partner" className="grid gap-10 rounded-2xl border border-border bg-muted p-8 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
           <div>
             <div className="flex items-center gap-3">
               <span className="relative flex size-10 items-center justify-center rounded-full border border-primary bg-background text-primary">
@@ -532,6 +530,45 @@ const partner = [
   [ShieldCheck, "Veilig AI-gebruik", "Gebruiken collega's ChatGPT? We spreken af wat veilig kan."],
 ] as const;
 
+const faqs = [
+  ["Wat doet Hubari precies?", "Hubari koppelt de software die u al heeft en laat AI-medewerkers het voorbereidende papierwerk doen: offertes, verslagen, opvolging en administratie. U kijkt het na en beslist. We beginnen bij de klus die u nu de meeste tijd kost."],
+  ["Voor welke bedrijven is Hubari?", "Voor technische bedrijven met projectwerk, van ongeveer 10 tot 100 mensen: onder meer asbestsanering en sloop, metaal en machinebouw, gevelbouw en grond-, weg- en waterbouw. Niet voor marketing of webshops."],
+  ["Wat kost het?", "De kennismaking en de blauwdruk zijn gratis. Daarna krijgt u voor de eerste AI-medewerker een vaste prijs, vooraf op papier, plus een vast bedrag per maand voor beheer, updates en de AI zelf. Geen verrassingen achteraf."],
+  ["Moeten we nieuwe software gaan gebruiken?", "Nee. Hubari werkt met wat u al heeft, zoals Outlook, Excel, uw boekhouding en uw ERP. Heeft een programma geen koppeling, dan werken we via een export of via de browser."],
+  ["We gebruiken al ChatGPT. Wat voegt Hubari toe?", "ChatGPT moet u zelf bedienen en kent uw bedrijf niet. Hubari werkt met uw eigen documenten, tarieven en software, zet het werk klaar en laat bij elke regel zien waar het vandaan komt. En we spreken af wat veilig kan met klantgegevens."],
+  ["Wat gebeurt er met onze gegevens?", "We gebruiken zakelijke AI-diensten die niet trainen op uw gegevens, en leggen vooraf vast wat waar heen gaat in een verwerkersovereenkomst. U kiest de route die past: standaard, in Europa of bij u in huis."],
+  ["Wat als we willen stoppen?", "Dan stopt u. Uw gegevens blijven van u en u krijgt ze mee."],
+  ["Waarom een ingenieur?", "Omdat het papierwerk in een technisch bedrijf over techniek gaat: tekeningen, bestekken, rapporten en calculaties. Hubari is opgericht door een werktuigbouwkundig ingenieur (MSc). U hoeft uw werk niet uit te leggen."],
+] as const;
+
+function Faq() {
+  return (
+    <Section id="vragen" alt>
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <Reveal>
+          <Eyebrow>Vragen</Eyebrow>
+          <H2>Veelgestelde vragen</H2>
+          <p className="mt-6 max-w-[360px] text-lg leading-[1.6] text-muted-foreground">Staat uw vraag er niet bij? Bel of mail gerust. U spreekt degene die het bouwt.</p>
+          <ButtonLink href={KENNISMAKING} variant="secondary" className="mt-8">Plan een kennismaking</ButtonLink>
+        </Reveal>
+        <Reveal>
+          <div className="border-t border-border">
+            {faqs.map(([q, a]) => (
+              <details key={q} className="group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-[640px] pb-6 text-[16px] leading-[1.65] text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="bg-accent py-16 md:py-32">
@@ -546,7 +583,8 @@ function Contact() {
             <li><a href="mailto:h.loohuis@hubari.nl" className="flex items-center gap-3 text-lg hover:text-primary"><Mail {...icon} className="text-muted-foreground" /> h.loohuis@hubari.nl</a></li>
             <li className="flex items-center gap-3 text-lg"><MapPin {...icon} className="text-muted-foreground" /> Oldenzaal</li>
           </ul>
-          <ButtonLink href={MAILTO} className="mt-8 w-full">Plan een kennismaking</ButtonLink>
+          <ButtonLink href={KENNISMAKING} className="mt-8 w-full">{BOEK_URL ? "Kies zelf een moment" : "Plan een kennismaking"}</ButtonLink>
+          <p className="mt-3 text-center text-[13px] text-muted-foreground">Gratis · een uur · bij u op de zaak · u zit nergens aan vast</p>
         </Reveal>
       </Container>
     </section>

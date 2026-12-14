@@ -31,28 +31,58 @@ export function Header({ base = "" }: { base?: string }) {
   );
 }
 
+const cols: [string, [string, string][]][] = [
+  ["Wat Hubari doet", [
+    ["Zo werkt het", "#hoe-het-werkt"],
+    ["AI-medewerkers", "#medewerkers"],
+    ["Gesprekken en opnames", "#opnames"],
+    ["Koppelingen", "#koppelingen"],
+    ["Veiligheid", "#veiligheid"],
+    ["Uw vaste AI-partner", "#partner"],
+  ]],
+  ["Branches", [
+    ["Asbestsanering en sloop", "#branche-asbest"],
+    ["Metaal en machinebouw", "#branche-metaal"],
+    ["Gevelbouw", "#branche-gevelbouw"],
+    ["Grond-, weg- en waterbouw", "#branche-gww"],
+  ]],
+  ["Hubari", [
+    ["Waarom Hubari", "#waarom"],
+    ["Zo begint u", "#aanpak"],
+    ["Veelgestelde vragen", "#vragen"],
+    ["Kennismaking plannen", "#contact"],
+  ]],
+];
+
 export function Footer({ base = "" }: { base?: string }) {
   return (
     <footer className="border-t border-border">
-      <Container className="py-12">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <Container className="py-14">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <img src={logo} alt="Hubari" width={57} height={24} className="h-6 w-auto" />
-            <p className="mt-4 max-w-[320px] text-sm leading-relaxed text-muted-foreground">
-              AI-medewerkers voor technische bedrijven. Gekoppeld aan uw software, en u keurt alles goed.
+            <p className="mt-4 max-w-[280px] text-sm leading-relaxed text-muted-foreground">
+              De digitale binnendienst voor technische bedrijven. Opgericht door een werktuigbouwkundig ingenieur.
             </p>
+            <div className="mt-5 space-y-1.5 text-sm">
+              <a href="tel:+31623647871" className="block text-foreground hover:text-primary">+31 6 23 64 78 71</a>
+              <a href="mailto:h.loohuis@hubari.nl" className="block text-foreground hover:text-primary">h.loohuis@hubari.nl</a>
+              <span className="block text-muted-foreground">Oldenzaal</span>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-x-16 gap-y-2 text-sm">
-            <a href={base + "#hoe-het-werkt"} className="text-muted-foreground hover:text-foreground">Hoe het werkt</a>
-            <a href="tel:+31623647871" className="text-muted-foreground hover:text-foreground">+31 6 23 64 78 71</a>
-            <a href={base + "#veiligheid"} className="text-muted-foreground hover:text-foreground">Veiligheid</a>
-            <a href="mailto:h.loohuis@hubari.nl" className="text-muted-foreground hover:text-foreground">h.loohuis@hubari.nl</a>
-            <a href={base + "#contact"} className="text-muted-foreground hover:text-foreground">Contact</a>
-            <span className="text-muted-foreground">Oldenzaal</span>
-          </div>
+          {cols.map(([title, links]) => (
+            <div key={title}>
+              <p className="text-[13px] text-muted-foreground">{title}</p>
+              <ul className="mt-4 space-y-3">
+                {links.map(([l, h]) => (
+                  <li key={h}><a href={base + h} className="text-[15px] text-foreground hover:text-primary">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground md:flex-row md:justify-between">
-          <span>© 2026 Hubari</span>
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-[13px] text-muted-foreground md:flex-row md:justify-between">
+          <span>© 2026 Hubari · Oldenzaal</span>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a href="/privacy/" className="hover:text-foreground">Privacyverklaring</a>
             <span>Deze site gebruikt geen cookies.</span>
