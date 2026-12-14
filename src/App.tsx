@@ -279,6 +279,7 @@ function Koppelingen() {
         <Lead>U hoeft niets te verhuizen. Hubari koppelt wat er al is. Heeft een programma geen koppeling, dan werken we via een export of via de browser.</Lead>
       </Reveal>
       <KoppelWeb />
+      <p className="mt-8 text-[13px] text-muted-foreground">Merken en logo's zijn van hun eigenaars. Een logo betekent dat Hubari met dat pakket kan werken, niet dat wij partner zijn. Koppelingen richten we per klant in.</p>
     </Section>
   );
 }

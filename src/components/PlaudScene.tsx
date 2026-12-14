@@ -3,6 +3,7 @@ import { CalendarCheck, Check, FileText, Mail, Users } from "lucide-react";
 import iconMark from "@/assets/icon-512.png";
 import { useInView, useReducedMotion, useTicker } from "./ui";
 import { cn } from "@/lib/utils";
+import { logo } from "./logos";
 
 const transcript = [
   ["U", "Die dakrand moet er eerst af, dat zat niet in de offerte."],
@@ -13,10 +14,10 @@ const transcript = [
 ] as const;
 
 const outputs = [
-  { I: Mail, title: "Verslag en conceptmail", sub: "aan de opdrachtgever", to: "Outlook" },
-  { I: FileText, title: "Meerwerk dakrand", sub: "nieuwe regel in de offerte", to: "Offerte" },
-  { I: CalendarCheck, title: "3 taken met datum", sub: "containers maandag 7:00", to: "Planning" },
-  { I: Users, title: "Notitie bij de klant", sub: "start week 6, als meerwerk rond is", to: "CRM" },
+  { I: Mail, title: "Verslag en conceptmail", sub: "aan de opdrachtgever", to: "Outlook", mark: logo.outlook },
+  { I: FileText, title: "Meerwerk dakrand", sub: "nieuwe regel in de offerte", to: "Offerte", mark: iconMark },
+  { I: CalendarCheck, title: "3 taken met datum", sub: "containers maandag 7:00", to: "Outlook-agenda", mark: logo.outlook },
+  { I: Users, title: "Notitie bij de klant", sub: "start week 6, als meerwerk rond is", to: "HubSpot", mark: logo.hubspot },
 ];
 
 const STEPS = 26;
@@ -97,7 +98,7 @@ export function PlaudScene() {
 
         {/* uitkomsten */}
         <div className="space-y-3 lg:h-[350px]">
-          {outputs.map(({ I, title, sub, to }, i) => (
+          {outputs.map(({ I, title, sub, to, mark }, i) => (
             <div
               key={title}
               className={cn(
@@ -112,7 +113,7 @@ export function PlaudScene() {
                 <span className="block text-[15px] font-semibold">{title}</span>
                 <span className="block truncate text-[13px] text-muted-foreground">{sub}</span>
               </span>
-              <span className="hidden shrink-0 rounded-md border border-border px-2 py-0.5 text-[12px] text-muted-foreground sm:inline">→ {to}</span>
+              <span className="hidden shrink-0 items-center gap-1.5 rounded-md border border-border px-2 py-1 text-[12px] text-muted-foreground sm:inline-flex">→ <img src={mark} alt="" className="size-3.5 object-contain" /> {to}</span>
             </div>
           ))}
         </div>

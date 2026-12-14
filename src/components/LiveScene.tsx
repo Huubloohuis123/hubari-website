@@ -1,24 +1,19 @@
 import { useEffect, useState } from "react";
 import {
   ArrowUp,
-  Calendar,
   Check,
-  Database,
-  FileSpreadsheet,
   FileText,
-  Folder,
   Lock,
-  Mail,
   Mic,
   Phone,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import iconMark from "@/assets/icon-512.png";
 import { Avatar, useInView, useReducedMotion, useTicker, useTyped } from "./ui";
 import { cn } from "@/lib/utils";
+import { logo } from "./logos";
 
-type Source = [LucideIcon, string, string];
+type Source = [LucideIcon | string, string, string];
 type Scenario = {
   tab: string;
   person: [string, string, number];
@@ -37,10 +32,10 @@ const scenarios: Scenario[] = [
     prompt: "Maak een offerte uit het rapport van Garagebedrijf Meijer, met onze tarieven.",
     agent: "Offertemaker",
     sources: [
-      [Mail, "Outlook", "Aanvraag van Garagebedrijf Meijer"],
+      [logo.outlook, "Outlook", "Aanvraag van Garagebedrijf Meijer"],
       [FileText, "Inventarisatierapport.pdf", "14 pagina's"],
-      [FileSpreadsheet, "Tarieven 2026.xlsx", "Uw eigen tarieven"],
-      [Database, "Exact", "Klantgegevens"],
+      [logo.excel, "Tarieven 2026.xlsx", "Uw eigen tarieven"],
+      [logo.exact, "Exact", "Klantgegevens"],
     ],
     result: "Conceptofferte klaar: 4 posten, € 7.863 excl. btw. Bij elke regel staat de pagina uit het rapport.",
     chips: ["rapport p. 4", "rapport p. 7", "Tarieven 2026"],
@@ -53,9 +48,9 @@ const scenarios: Scenario[] = [
     agent: "Verslaglegger",
     sources: [
       [Mic, "Opname", "Bouwvergadering, 42 minuten"],
-      [Calendar, "Agenda", "Deelnemers en project"],
-      [Folder, "Projectmap", "Vorige verslagen"],
-      [Users, "CRM", "Contactpersonen"],
+      [logo.outlook, "Outlook-agenda", "Deelnemers en project"],
+      [logo.sharepoint, "SharePoint", "Projectmap en vorige verslagen"],
+      [logo.hubspot, "HubSpot", "Contactpersonen"],
     ],
     result: "Verslag klaar met 6 actiepunten, elk met een naam en een datum. De conceptmail aan de opdrachtgever staat klaar.",
     chips: ["opname 12:40", "opname 31:05", "verslag 3 dec"],
@@ -67,10 +62,10 @@ const scenarios: Scenario[] = [
     prompt: "Welke offertes van vorige maand hebben nog geen reactie?",
     agent: "Opvolger",
     sources: [
-      [Mail, "Outlook", "Verzonden offertes"],
-      [Database, "Exact", "Openstaande offertes"],
+      [logo.outlook, "Outlook", "Verzonden offertes"],
+      [logo.exact, "Exact", "Openstaande offertes"],
       [Phone, "Belnotities", "Laatste contact"],
-      [Calendar, "Agenda", "Wie heeft tijd"],
+      [logo.outlook, "Outlook-agenda", "Wie heeft tijd"],
     ],
     result: "3 offertes zonder reactie, samen € 14.455. De nabelmails staan klaar, de oudste bovenaan.",
     chips: ["offerte 2026-041", "mail 12 nov", "belnotitie 18 nov"],
@@ -152,7 +147,7 @@ export function LiveScene() {
                   )}
                 >
                   <span className={cn("flex size-8 items-center justify-center rounded-md border border-border bg-background", st > 0 && "text-primary")}>
-                    <I size={16} strokeWidth={1.5} />
+                    {typeof I === "string" ? <img src={I} alt="" className="size-[18px] object-contain" /> : <I size={16} strokeWidth={1.5} />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] font-semibold leading-tight">{name}</span>

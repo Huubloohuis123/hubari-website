@@ -1,48 +1,46 @@
 import { useEffect, useState } from "react";
 import {
-  Calendar,
   CalendarClock,
   ClipboardList,
-  Database,
   FileSpreadsheet,
-  FileText,
-  Folder,
   Globe,
-  Mail,
-  MessageCircle,
   Mic,
   Phone,
-  Receipt,
-  Users,
-  Wallet,
   Ruler,
   type LucideIcon,
 } from "lucide-react";
 import iconMark from "@/assets/icon-512.png";
 import { useInView, useReducedMotion } from "./ui";
 import { cn } from "@/lib/utils";
+import { logo } from "./logos";
 
 type Cat = { name: string; sub: string };
 const cats: Cat[] = [
-  { name: "Mail en agenda", sub: "Outlook, Gmail, Teams" },
-  { name: "Documenten", sub: "Rapporten, bestekken, tekeningen, Excel" },
-  { name: "Boekhouding", sub: "Exact, AFAS, Twinfield en andere" },
-  { name: "ERP en CRM", sub: "Orders, klanten, projecten" },
+  { name: "Mail en agenda", sub: "Outlook, Gmail, Teams, Google Agenda" },
+  { name: "Documenten", sub: "SharePoint, Google Drive, Word, Excel" },
+  { name: "Boekhouding", sub: "Exact, AFAS, Moneybird, SnelStart" },
+  { name: "ERP en CRM", sub: "HubSpot, Teamleader, Pipedrive" },
   { name: "Planning", sub: "Ploegen, materieel, werkbonnen" },
-  { name: "Telefoon en opnames", sub: "Gesprekken, WhatsApp, belnotities" },
+  { name: "Telefoon en opnames", sub: "WhatsApp, opnames, belnotities" },
   { name: "Zonder koppeling", sub: "Via een export of via de browser" },
 ];
 
-// [icoon, categorie-index, ring (0 binnen, 1 buiten), hoek in graden]
-const tiles: [LucideIcon, number, 0 | 1, number][] = [
-  [Mail, 0, 0, -90], [Calendar, 0, 1, -110],
-  [FileText, 1, 0, -30], [Folder, 1, 1, -60], [FileSpreadsheet, 1, 1, -20], [Ruler, 1, 1, 15],
-  [Receipt, 2, 0, 30], [Wallet, 2, 1, 50],
-  [Database, 3, 0, 90], [Users, 3, 1, 80], [ClipboardList, 3, 1, 115],
-  [CalendarClock, 4, 0, 150], [Calendar, 4, 1, 150],
-  [Mic, 5, 0, 210], [Phone, 5, 1, 185], [MessageCircle, 5, 1, 220],
-  [Globe, 6, 1, 250],
+// [icoon of logo, categorie-index, ring (0 binnen, 1 buiten), naam]. Hoeken worden gelijkmatig verdeeld.
+type Mark = LucideIcon | string;
+const raw: [Mark, number, 0 | 1, string][] = [
+  [logo.outlook, 0, 0, "Outlook"], [logo.gmail, 0, 1, "Gmail"], [logo.teams, 0, 1, "Teams"], [logo.googlecalendar, 0, 1, "Google Agenda"],
+  [logo.sharepoint, 1, 0, "SharePoint"], [logo.googledrive, 1, 1, "Google Drive"], [logo.word, 1, 1, "Word"], [logo.excel, 1, 1, "Excel"],
+  [logo.exact, 2, 0, "Exact"], [logo.afas, 2, 1, "AFAS"], [logo.moneybird, 2, 1, "Moneybird"], [logo.snelstart, 2, 1, "SnelStart"],
+  [logo.hubspot, 3, 0, "HubSpot"], [logo.teamleader, 3, 1, "Teamleader"], [logo.pipedrive, 3, 1, "Pipedrive"],
+  [CalendarClock, 4, 0, "Planning"], [ClipboardList, 4, 1, "Werkbonnen"], [Ruler, 4, 1, "Werkvoorbereiding"],
+  [logo.whatsapp, 5, 0, "WhatsApp"], [Mic, 5, 1, "Opnames"], [Phone, 5, 1, "Belnotities"],
+  [Globe, 6, 0, "Via de browser"], [FileSpreadsheet, 6, 1, "Export"],
 ];
+function spread(ring: 0 | 1, offset: number) {
+  const list = raw.filter((t) => t[2] === ring);
+  return list.map((t, i) => [t[0], t[1], ring, -90 + offset + (360 / list.length) * i, t[3]] as [Mark, number, 0 | 1, number, string]);
+}
+const tiles = [...spread(0, 0), ...spread(1, -14)];
 const R = [26, 43]; // straal in % van de breedte
 
 export function KoppelWeb() {
@@ -97,19 +95,20 @@ export function KoppelWeb() {
             );
           })}
         </svg>
-        {tiles.map(([I, cat, ring, deg], i) => {
+        {tiles.map(([I, cat, ring, deg, name], i) => {
           const a = (deg * Math.PI) / 180;
           const on = cat === active;
           return (
             <span
               key={i}
+              title={name}
               className={cn(
                 "absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border bg-background transition-all duration-500 sm:size-12",
-                on ? "scale-110 border-primary text-primary shadow-float" : "border-border text-muted-foreground",
+                on ? "scale-110 border-primary text-primary shadow-float" : "border-border text-muted-foreground opacity-70",
               )}
               style={{ left: `${50 + R[ring] * Math.cos(a)}%`, top: `${50 + R[ring] * Math.sin(a)}%` }}
             >
-              <I size={20} strokeWidth={1.5} />
+              {typeof I === "string" ? <img src={I} alt={name} className="size-[22px] object-contain" /> : <I size={20} strokeWidth={1.5} aria-label={name} />}
             </span>
           );
         })}
