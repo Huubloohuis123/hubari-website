@@ -3,10 +3,10 @@ import { ButtonLink, Container } from "./ui";
 
 const nav = [
   ["Hoe het werkt", "#hoe-het-werkt"],
-  ["AI-medewerkers", "#medewerkers"],
-  ["Koppelingen", "#koppelingen"],
-  ["Veiligheid", "#veiligheid"],
+  ["Wat u krijgt", "#aanbod"],
   ["Branches", "#branches"],
+  ["Waarom Hubari", "#waarom"],
+  ["Veiligheid", "#veiligheid"],
 ] as const;
 
 /** base = "" op de voorpagina, "/" op andere pagina's (zodat #ankers naar de voorpagina gaan). */
