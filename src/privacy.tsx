@@ -22,11 +22,11 @@ function Privacy() {
           <p className="mb-4 text-sm font-semibold text-primary">Privacy</p>
           <h1 className="text-[36px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[48px]">Privacyverklaring</h1>
           <p className="mt-6 text-lg leading-[1.6] text-muted-foreground">
-            Hubari gaat zorgvuldig om met uw gegevens. Op deze pagina leest u welke gegevens wij verwerken als u deze website bezoekt of contact met ons opneemt. Laatst bijgewerkt: 14 december 2026.
+            Hubari Engineering gaat zorgvuldig om met uw gegevens. Op deze pagina leest u welke gegevens wij verwerken als u deze website bezoekt of contact met ons opneemt. Laatst bijgewerkt: 15 december 2026.
           </p>
           <div className="mt-12">
             <Block title="Wie zijn wij">
-              <p>Hubari, gevestigd in Oldenzaal. U bereikt ons via <a className="text-primary underline" href="mailto:h.loohuis@hubari.nl">h.loohuis@hubari.nl</a> of +31 6 23 64 78 71.</p>
+              <p>Hubari Engineering, gevestigd aan de Zutphenstraat 10 in Oldenzaal. U bereikt ons via <a className="text-primary underline" href="mailto:h.loohuis@hubari.nl">h.loohuis@hubari.nl</a> of +31 6 23 64 78 71.</p>
             </Block>
             <Block title="Deze website">
               <p>Deze website gebruikt geen cookies, geen statistieken en geen trackers. Wij houden niet bij wie de site bezoekt.</p>
@@ -44,7 +44,7 @@ function Privacy() {
               <p>Bent u het niet eens met hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
             </Block>
             <Block title="Gegevens van onze klanten">
-              <p>Werkt u met Hubari, dan verwerken wij gegevens in opdracht van uw bedrijf. Daarover maken wij vooraf schriftelijke afspraken in een verwerkersovereenkomst.</p>
+              <p>Werkt u met Hubari Engineering, dan verwerken wij gegevens in opdracht van uw bedrijf. Daarover maken wij vooraf schriftelijke afspraken in een verwerkersovereenkomst.</p>
             </Block>
           </div>
         </Container>
